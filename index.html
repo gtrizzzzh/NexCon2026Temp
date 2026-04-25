@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexTier Contractor Orientation Quiz</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap');
+
+  :root {
+    --green: #1a6b3a;
+    --green-dark: #0f4524;
+    --green-light: #2a8a4e;
+    --accent: #f0b429;
+    --gray: #8a9a8e;
+    --text: #1a2b1e;
+    --red: #c0392b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--green-dark);
+    min-height: 100vh;
+    color: var(--text);
+    background-image: repeating-linear-gradient(-45deg, transparent, transparent 60px, rgba(255,255,255,0.015) 60px, rgba(255,255,255,0.015) 61px);
+  }
+
+  header {
+    background: var(--green-dark);
+    border-bottom: 4px solid var(--green);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .logo-box {
+    background: var(--green);
+    width: 52px; height: 52px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: 28px;
+    color: white; flex-shrink: 0;
+  }
+
+  .header-text h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: 22px;
+    color: white; letter-spacing: 2px; text-transform: uppercase;
+  }
+
+  .header-text p {
+    color: var(--gray); font-size: 13px;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 20px 60px; }
+
+  /* ── INTRO / REGISTRATION ── */
+  #intro {
+    background: white;
+    border-top: 6px solid var(--green);
+    padding: 40px 36px;
+    margin-top: 8px;
+  }
+
+  #intro h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px; font-weight: 800;
+    color: var(--green-dark); text-transform: uppercase;
+    margin-bottom: 4px; letter-spacing: 1px;
+  }
+
+  .subtitle {
+    color: var(--gray); font-size: 13px;
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+
+  .quiz-info {
+    background: #f4f7f5;
+    border-left: 4px solid var(--green);
+    padding: 14px 16px; margin-bottom: 26px;
+  }
+
+  .quiz-info p { color: #444; font-size: 14px; line-height: 1.7; margin-bottom: 6px; }
+  .quiz-info ul { margin-left: 18px; color: #444; font-size: 14px; line-height: 1.9; }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--green); margin-bottom: 14px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-bottom: 24px;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+  .form-group label {
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase; color: #555;
+  }
+
+  .form-group input {
+    border: 2px solid #dde5de;
+    padding: 11px 14px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px; color: var(--text);
+    outline: none; transition: border-color 0.15s;
+  }
+
+  .form-group input:focus { border-color: var(--green); }
+  .form-group input.error { border-color: var(--red); }
+
+  .error-msg {
+    font-size: 12px; color: var(--red); display: none; margin-top: 2px;
+  }
+
+  .start-btn {
+    background: var(--green); color: white; border: none;
+    padding: 14px 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; transition: background 0.15s; width: 100%;
+  }
+  .start-btn:hover { background: var(--green-light); }
+
+  /* ── QUIZ ── */
+  #quiz { display: none; }
+
+  .progress-bar-wrap { background: rgba(255,255,255,0.1); height: 6px; margin-bottom: 24px; }
+  .progress-bar-fill { background: var(--accent); height: 6px; transition: width 0.4s ease; }
+
+  .question-meta {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+  }
+
+  .q-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 13px;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--accent);
+  }
+
+  .q-counter {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; color: rgba(255,255,255,0.5); letter-spacing: 1px;
+  }
+
+  .question-card {
+    background: white; border-top: 5px solid var(--green);
+    padding: 32px 32px 28px; margin-bottom: 16px;
+  }
+
+  .question-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--green-dark); line-height: 1.3;
+    margin-bottom: 24px; letter-spacing: 0.3px;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+
+  .option {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 14px 16px; border: 2px solid #dde5de;
+    cursor: pointer; transition: border-color 0.15s, background 0.15s; background: white;
+  }
+
+  .option:hover { border-color: var(--green); background: #f0f7f2; }
+  .option.correct { border-color: #27ae60; background: #e8f8ee; }
+  .option.incorrect { border-color: var(--red); background: #fdf0ef; }
+
+  .opt-letter {
+    width: 28px; height: 28px; min-width: 28px;
+    background: var(--green-dark); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 15px; margin-top: 1px;
+  }
+
+  .opt-text { font-size: 15px; line-height: 1.5; color: var(--text); }
+
+  .feedback {
+    margin-top: 14px; padding: 12px 16px;
+    font-size: 14px; font-weight: 500; display: none; line-height: 1.5;
+  }
+  .feedback.correct-fb { background: #e8f8ee; color: #1a6b3a; border-left: 4px solid #27ae60; }
+  .feedback.incorrect-fb { background: #fdf0ef; color: #922b21; border-left: 4px solid var(--red); }
+
+  .nav-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+
+  .next-btn {
+    background: var(--green); color: white; border: none;
+    padding: 13px 32px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; display: none; transition: background 0.15s;
+  }
+  .next-btn:hover { background: var(--green-light); }
+
+  /* ── RESULTS ── */
+  #results { display: none; }
+
+  .results-card {
+    background: white; border-top: 6px solid var(--green); padding: 40px 36px;
+  }
+
+  .driver-summary {
+    background: #f4f7f5;
+    border: 2px solid #dde5de;
+    padding: 20px 22px; margin-bottom: 28px;
+  }
+
+  .driver-summary-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--green); margin-bottom: 14px;
+  }
+
+  .driver-info-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  }
+
+  .driver-info-label {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    color: #888; margin-bottom: 2px;
+  }
+
+  .driver-info-value { font-size: 15px; font-weight: 600; color: var(--text); }
+
+  .score-display {
+    text-align: center; margin-bottom: 28px;
+    padding-bottom: 28px; border-bottom: 2px solid #e8ede9;
+  }
+
+  .score-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 96px; font-weight: 800;
+    line-height: 1; color: var(--green-dark);
+  }
+  .score-num.fail { color: var(--red); }
+
+  .score-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gray); margin-top: 4px;
+  }
+
+  .pass-fail-badge {
+    display: inline-block; margin-top: 14px; padding: 7px 24px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+  }
+  .badge-pass { background: #e8f8ee; color: #1a6b3a; }
+  .badge-fail { background: #fdf0ef; color: var(--red); }
+
+  .result-message { font-size: 15px; color: #555; line-height: 1.7; margin-top: 14px; }
+  .completion-date { font-size: 13px; color: #999; margin-top: 8px; }
+
+  .review-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--green-dark); text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 16px;
+  }
+
+  .review-item { padding: 14px 0; border-bottom: 1px solid #eee; }
+  .review-item:last-child { border-bottom: none; }
+
+  .review-q { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+
+  .review-status { font-size: 13px; }
+  .review-status.ok { color: #1a6b3a; }
+  .review-status.bad { color: var(--red); }
+
+  .review-correct { font-size: 13px; color: #555; margin-top: 4px; }
+
+  .btn-row { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+
+  .print-btn {
+    background: white; color: var(--green-dark);
+    border: 2px solid var(--green-dark);
+    padding: 13px 28px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; transition: background 0.15s, color 0.15s;
+  }
+  .print-btn:hover { background: var(--green-dark); color: white; }
+
+  .retake-btn {
+    background: var(--green-dark); color: white; border: none;
+    padding: 13px 28px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .retake-btn:hover { background: var(--green); }
+
+  @media (max-width: 520px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .driver-info-grid { grid-template-columns: 1fr; }
+    #intro, .results-card { padding: 28px 20px; }
+  }
+
+  @media print {
+    body { background: white !important; }
+    header { border-bottom: 2px solid #ccc; }
+    .btn-row { display: none !important; }
+    #results { display: block !important; }
+    #intro, #quiz { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-box">N</div>
+  <div class="header-text">
+    <h1>NexTier</h1>
+    <p>Contractor Orientation — 2026</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- REGISTRATION -->
+  <div id="intro">
+    <h2>Driver Knowledge Test</h2>
+    <p class="subtitle">2026 Contractor Orientation — Required for all CMV Drivers</p>
+
+    <div class="quiz-info">
+      <p>Complete all fields below. Your information will appear on your results.</p>
+      <ul>
+        <li>10 multiple-choice questions</li>
+        <li>Passing score: <strong>86% or higher</strong> (9 or more correct)</li>
+        <li>One attempt per question — choose carefully</li>
+      </ul>
+    </div>
+
+    <div class="section-label">Driver Information</div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="driverName">Full Name *</label>
+        <input type="text" id="driverName" placeholder="First Last">
+        <span class="error-msg" id="err-name">Please enter your full name.</span>
+      </div>
+      <div class="form-group">
+        <label for="driverCompany">Company *</label>
+        <input type="text" id="driverCompany" placeholder="Company name">
+        <span class="error-msg" id="err-company">Please enter your company name.</span>
+      </div>
+      <div class="form-group">
+        <label for="driverEmail">Email Address *</label>
+        <input type="email" id="driverEmail" placeholder="you@email.com">
+        <span class="error-msg" id="err-email">Please enter a valid email address.</span>
+      </div>
+      <div class="form-group">
+        <label for="driverPhone">Phone Number *</label>
+        <input type="tel" id="driverPhone" placeholder="(555) 000-0000">
+        <span class="error-msg" id="err-phone">Please enter your phone number.</span>
+      </div>
+    </div>
+
+    <button class="start-btn" onclick="validateAndStart()">Begin Test →</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz">
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+    </div>
+    <div class="question-meta">
+      <span class="q-label">Question</span>
+      <span class="q-counter" id="qCounter">1 / 10</span>
+    </div>
+    <div class="question-card">
+      <div class="question-text" id="questionText"></div>
+      <div class="options" id="optionsContainer"></div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+    <div class="nav-row">
+      <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next →</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results">
+    <div class="results-card">
+
+      <div class="driver-summary">
+        <div class="driver-summary-title">Driver Information</div>
+        <div class="driver-info-grid">
+          <div>
+            <div class="driver-info-label">Name</div>
+            <div class="driver-info-value" id="res-name"></div>
+          </div>
+          <div>
+            <div class="driver-info-label">Company</div>
+            <div class="driver-info-value" id="res-company"></div>
+          </div>
+          <div>
+            <div class="driver-info-label">Email</div>
+            <div class="driver-info-value" id="res-email"></div>
+          </div>
+          <div>
+            <div class="driver-info-label">Phone</div>
+            <div class="driver-info-value" id="res-phone"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="score-display">
+        <div class="score-num" id="scorePct"></div>
+        <div class="score-label">Score</div>
+        <div id="passBadge"></div>
+        <p class="result-message" id="resultMsg"></p>
+        <p class="completion-date" id="completionDate"></p>
+      </div>
+
+      <div class="review-title">Question Review</div>
+      <div id="reviewList"></div>
+
+      <div class="btn-row">
+        <button class="print-btn" onclick="window.print()">⎙ Print Results</button>
+        <button class="retake-btn" onclick="retakeQuiz()">Retake Quiz ↺</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+const PASS_PCT = 86;
+
+const questions = [
+  {
+    q: "What is the minimum space required between parked vehicles at a wellsite location?",
+    options: ["12 inches", "24 inches", "36 inches", "48 inches"],
+    answer: 2,
+    explanation: "The standard spacing between parked vehicles at a wellsite is 36 inches. It may only go below that with Completions Coordinator approval, and must never go below 12 inches."
+  },
+  {
+    q: "If a driver is parked for more than 15 minutes before making a backing movement, what must they do?",
+    options: ["Request a new spotter assignment", "Conduct a new walk-around of the vehicle", "Notify Sand Logistics personnel", "Engage hazard warning lights and proceed"],
+    answer: 1,
+    explanation: "A new walk-around must be conducted before any movement if the vehicle has been parked for over 15 minutes, to identify any new hazards."
+  },
+  {
+    q: "Which PPE item required at the wellsite has a specific ANSI rating standard mentioned in the orientation?",
+    options: ["Hard Hat", "Steel Toe Boots", "Safety Glasses", "FRC Coveralls"],
+    answer: 2,
+    explanation: "Safety Glasses must meet the ANSI Z87 rating. The high-visibility vest also references ANSI/ISEA 107."
+  },
+  {
+    q: "What is the minimum number of securement devices (tie-downs) required for any cargo being transported?",
+    options: ["One", "Two", "Three", "Four"],
+    answer: 1,
+    explanation: "A minimum of two (2) securement devices (tie-downs) are required for all cargo being transported."
+  },
+  {
+    q: "When must load securement be re-inspected during a trip?",
+    options: ["Within the first 50 miles only", "Every 50 miles throughout the trip", "Within the first 5–10 miles, when entering a regulated roadway from a lease road, and every 100 miles after", "Only when entering a lease road"],
+    answer: 2,
+    explanation: "Load securement must be re-inspected within the first 5–10 miles of travel, when entering a regulated roadway from a lease road, and every 100 miles after that."
+  },
+  {
+    q: "When backing a commercial vehicle on a wellsite, how many spotters are required?",
+    options: ["One spotter", "Two spotters", "Three spotters", "No spotters required if driver is experienced"],
+    answer: 1,
+    explanation: "Two spotters are required for all backing movements on a well-site location or company yard. The driver and spotters must walk the path before any movement."
+  },
+  {
+    q: "What must a driver do immediately if they lose sight of the spotter(s) while backing?",
+    options: ["Slow down and proceed cautiously", "Honk the horn and continue", "Invoke Stop Work Authority and stop all movement", "Roll down the window and call out to the spotter"],
+    answer: 2,
+    explanation: "If the driver loses sight of the spotter(s), ALL movements must be stopped using Stop Work Authority immediately."
+  },
+  {
+    q: "Before offloading sand, what must the driver deliver to Sand Personnel?",
+    options: ["A completed inspection checklist only", "Bill of Lading (BOL), all paperwork, and a required sand sample", "The manifest and driver's license", "A grounding cable certification"],
+    answer: 1,
+    explanation: "Drivers must deliver the BOL and all paperwork along with the required sand sample to Sand Personnel PRIOR to offloading any product."
+  },
+  {
+    q: "How soon must all incidents be reported to NexTier Logistics and HSE Management?",
+    options: ["Within 1 hour", "Within 2 hours", "Within 4 hours", "By end of shift"],
+    answer: 1,
+    explanation: "All incidents must be reported to NexTier Logistics and HSE Management within TWO hours. The contractor must also input the incident within ISN."
+  },
+  {
+    q: "Which statement about Stop Work Authority (SWA) is TRUE?",
+    options: ["Only NexTier supervisors may invoke Stop Work Authority", "Stop Work Authority can only be used in the event of a fire or explosion", "Any individual on the wellsite has the right and responsibility to stop unsafe activity, with no reprisal", "Contractors must get approval before invoking Stop Work Authority"],
+    answer: 2,
+    explanation: "All individuals at the wellsite have the right AND responsibility to use Stop Work Authority at any time. There will never be any reprisal for using it. SWA usage must be reported to NexTier Logistics immediately."
+  }
+];
+
+let current = 0, score = 0;
+let answered = [], userAnswers = [];
+let driverInfo = {};
+
+function validateAndStart() {
+  const name    = document.getElementById('driverName').value.trim();
+  const company = document.getElementById('driverCompany').value.trim();
+  const email   = document.getElementById('driverEmail').value.trim();
+  const phone   = document.getElementById('driverPhone').value.trim();
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+  const setErr = (errId, inputId, show) => {
+    document.getElementById(errId).style.display = show ? 'block' : 'none';
+    document.getElementById(inputId).classList.toggle('error', show);
+  };
+
+  setErr('err-name',    'driverName',    !name);
+  setErr('err-company', 'driverCompany', !company);
+  setErr('err-email',   'driverEmail',   !email || !emailOk);
+  setErr('err-phone',   'driverPhone',   !phone);
+
+  if (!name || !company || !email || !emailOk || !phone) return;
+
+  driverInfo = { name, company, email, phone };
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('quiz').style.display  = 'block';
+  answered    = new Array(questions.length).fill(false);
+  userAnswers = new Array(questions.length).fill(null);
+  score = 0; current = 0;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[current];
+  document.getElementById('qCounter').textContent = `${current + 1} / ${questions.length}`;
+  document.getElementById('progressBar').style.width = `${(current / questions.length) * 100}%`;
+  document.getElementById('questionText').textContent = q.q;
+  document.getElementById('feedback').style.display  = 'none';
+  document.getElementById('nextBtn').style.display   = 'none';
+
+  const letters = ['A','B','C','D'];
+  const container = document.getElementById('optionsContainer');
+  container.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'option';
+    div.id = `opt-${i}`;
+    div.innerHTML = `<span class="opt-letter">${letters[i]}</span><span class="opt-text">${opt}</span>`;
+    div.onclick = () => selectAnswer(i);
+    container.appendChild(div);
+  });
+}
+
+function selectAnswer(idx) {
+  if (answered[current]) return;
+  answered[current] = true;
+  userAnswers[current] = idx;
+
+  const q = questions[current];
+  const fb = document.getElementById('feedback');
+
+  for (let i = 0; i < q.options.length; i++) {
+    const el = document.getElementById(`opt-${i}`);
+    el.style.cursor = 'default';
+    el.onclick = null;
+    if (i === q.answer) el.classList.add('correct');
+    else if (i === idx) el.classList.add('incorrect');
+  }
+
+  if (idx === q.answer) {
+    score++;
+    fb.className = 'feedback correct-fb';
+    fb.innerHTML = `<strong>✓ Correct!</strong> ${q.explanation}`;
+  } else {
+    fb.className = 'feedback incorrect-fb';
+    fb.innerHTML = `<strong>✗ Incorrect.</strong> ${q.explanation}`;
+  }
+  fb.style.display = 'block';
+
+  const nb = document.getElementById('nextBtn');
+  nb.style.display = 'block';
+  nb.textContent = current === questions.length - 1 ? 'View Results →' : 'Next →';
+}
+
+function nextQuestion() {
+  current++;
+  current >= questions.length ? showResults() : renderQuestion();
+}
+
+function showResults() {
+  document.getElementById('quiz').style.display    = 'none';
+  document.getElementById('results').style.display = 'block';
+
+  document.getElementById('res-name').textContent    = driverInfo.name;
+  document.getElementById('res-company').textContent = driverInfo.company;
+  document.getElementById('res-email').textContent   = driverInfo.email;
+  document.getElementById('res-phone').textContent   = driverInfo.phone;
+
+  const pct  = Math.round((score / questions.length) * 100);
+  const pass = pct >= PASS_PCT;
+
+  const sp = document.getElementById('scorePct');
+  sp.textContent = `${pct}%`;
+  sp.className   = pass ? 'score-num' : 'score-num fail';
+
+  document.getElementById('passBadge').innerHTML = pass
+    ? `<span class="pass-fail-badge badge-pass">✓ PASSED — ${score}/${questions.length} correct</span>`
+    : `<span class="pass-fail-badge badge-fail">✗ FAILED — ${score}/${questions.length} correct</span>`;
+
+  document.getElementById('resultMsg').textContent = pass
+    ? "You have passed the NexTier 2026 Contractor Orientation Quiz. Please ensure your hard hat sticker is current and training completion is accessible on your phone."
+    : `You did not meet the ${PASS_PCT}% passing threshold. Please review the Contractor Orientation materials and retake the quiz.`;
+
+  const now = new Date();
+  document.getElementById('completionDate').textContent =
+    `Completed: ${now.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'})} at ${now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})}`;
+
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  questions.forEach((q, i) => {
+    const ok  = userAnswers[i] === q.answer;
+    const div = document.createElement('div');
+    div.className = 'review-item';
+    div.innerHTML = `
+      <div class="review-q">Q${i+1}: ${q.q}</div>
+      <div class="review-status ${ok ? 'ok' : 'bad'}">
+        ${ok ? '✓ Correct' : `✗ You answered: ${userAnswers[i] !== null ? q.options[userAnswers[i]] : 'No answer'}`}
+      </div>
+      ${!ok ? `<div class="review-correct">Correct answer: ${q.options[q.answer]}</div>` : ''}
+    `;
+    list.appendChild(div);
+  });
+}
+
+function retakeQuiz() {
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('intro').style.display   = 'block';
+}
+</script>
+</body>
+</html>
